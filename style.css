@@ -149,3 +149,15 @@
     font-size: 18px;
   }
 }
+
+/* Keep mobile navigation fixed at the top */
+
+@media (max-width: 760px) {
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(16, 26, 43, 0.98);
+    backdrop-filter: blur(12px);
+  }
+}
