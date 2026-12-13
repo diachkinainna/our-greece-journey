@@ -161,3 +161,188 @@
     backdrop-filter: blur(12px);
   }
 }
+
+/* Audio-player */
+
+/* Основной контейнер проигрывателя */
+
+.audio-player {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 560px;
+  margin: 18px auto 0;
+  gap: 18px;
+  padding: 14px;
+  background: #142033;
+  border-radius: 18px;
+}
+
+/* Скрываем стандартный аудиоэлемент */
+
+.audio-player audio {
+  display: none;
+}
+
+/* Большая кнопка воспроизведения и паузы */
+
+.audio-play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #142033;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Значки воспроизведения и паузы */
+
+.audio-play svg {
+  display: block;
+  width: 32px;
+  height: 32px;
+  fill: currentColor;
+  pointer-events: none;
+}
+
+/* Эффект при наведении */
+
+@media (hover: hover) {
+  .audio-play:hover {
+    filter: brightness(1.12);
+  }
+}
+
+/* Эффект при нажатии */
+
+.audio-play:active {
+  transform: scale(0.96);
+}
+
+/* Видимый фокус при управлении клавиатурой */
+
+.audio-play:focus-visible,
+.audio-progress:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 5px;
+}
+
+/* Контейнер времени и шкалы перемотки */
+
+.audio-info {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Время воспроизведения */
+
+.audio-time {
+  margin-bottom: 4px;
+  color: var(--accent);
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Шкала перемотки */
+
+.audio-progress {
+  --progress: 0%;
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Дорожка шкалы — Chrome, Edge, Safari */
+
+.audio-progress::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 10px;
+  background: linear-gradient(to right,
+      var(--accent) 0%,
+      var(--accent) var(--progress),
+      #62574c var(--progress),
+      #62574c 100%);
+}
+
+/* Круглый ползунок — Chrome, Edge, Safari */
+
+.audio-progress::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -7px;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Дорожка шкалы — Firefox */
+
+.audio-progress::-moz-range-track {
+  height: 8px;
+  border-radius: 10px;
+  background: #62574c;
+}
+
+/* Заполненная часть шкалы — Firefox */
+
+.audio-progress::-moz-range-progress {
+  height: 8px;
+  border-radius: 10px;
+  background: var(--accent);
+}
+
+/* Круглый ползунок — Firefox */
+
+.audio-progress::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Неактивная шкала */
+
+.audio-progress:disabled {
+  cursor: default;
+}
+
+/* mobile */
+
+@media (max-width: 600px) {
+
+  .audio-player {
+    margin-top: 14px;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .audio-play {
+    flex-basis: 64px;
+    width: 64px;
+    height: 64px;
+  }
+
+  .audio-time {
+    font-size: 18px;
+  }
+}
